@@ -198,6 +198,15 @@ def test_double_escape(parser):
         ("\x1b[27u", "escape"),
         ("\x1b[32;;32u", "space"),
         ("\x1b[32;2;32u", "shift+space"),
+        ("\x1b[27;2;13~", "shift+enter"),
+        ("\x1b[27;3;13~", "alt+enter"),
+        ("\x1b[27;5;13~", "ctrl+enter"),
+        ("\x1b[27;2;9~", "shift+tab"),
+        ("\x1b[27;3;9~", "alt+tab"),
+        ("\x1b[27;3;127~", "alt+backspace"),
+        ("\x1b[27;2;27~", "shift+escape"),
+        ("\x1b[27;3;97~", "alt+a"),
+        ("\x1b[27;5;97~", "ctrl+a"),
     ],
 )
 def test_keys(parser, sequence: str, key: str) -> None:
